@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" fill="white"/>
+  <g font-family="Montserrat, Poppins, Arial, sans-serif" font-weight="800" text-anchor="middle">
+    <g font-size="140" fill="#0F172A">
+      <text x="470" y="240">E</text>
+      <text x="730" y="240">S</text>
+      <text x="860" y="240">Y</text>
+      <text x="600" y="110">S</text>
+      <text x="600" y="370">L</text>
+      <text x="600" y="500">E</text>
+    </g>
+    <text x="600" y="240" font-size="140" fill="#2563EB">A</text>
+  </g>
+</svg>

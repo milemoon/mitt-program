@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="360" viewBox="0 0 1500 360">
+  <rect width="1500" height="360" fill="#FFFFFF"/>
+  <g transform="translate(90,80)">
+    <rect x="0" y="0" width="200" height="200" rx="36" fill="#0B1220"/>
+    <g font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="900" text-anchor="middle">
+      <text x="100" y="120" font-size="88" fill="#FFFFFF">E</text>
+      <text x="100" y="170" font-size="88" fill="#22C3EE">SP</text>
+    </g>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" fill="#0B1220">
+    <text x="330" y="155" font-size="60" font-weight="850">Easy Sale &amp; Projecting</text>
+    <text x="330" y="212" font-size="24" font-weight="650" fill="#475569">ESP</text>
+  </g>
+</svg>

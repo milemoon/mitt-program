@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="320" viewBox="0 0 1500 320">
+  <rect width="1500" height="320" fill="#FFFFFF"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="90" y="170" font-size="78" font-weight="850" fill="#0B1220" letter-spacing="0.2">
+      <tspan fill="#2563EB">E</tspan>asy <tspan fill="#2563EB">S</tspan>ale <tspan fill="#64748B">&amp;</tspan> <tspan fill="#2563EB">P</tspan>rojecting
+    </text>
+    <text x="92" y="225" font-size="26" font-weight="650" fill="#475569">ESP</text>
+    <path d="M135 217H250" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

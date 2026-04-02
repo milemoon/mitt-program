@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="360" viewBox="0 0 1500 360">
+  <rect width="1500" height="360" fill="#FFFFFF"/>
+  <g transform="translate(90,80)">
+    <rect x="0" y="0" width="200" height="200" rx="32" fill="#0B1220"/>
+    <text x="100" y="135" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="92" font-weight="800" fill="#FFFFFF" letter-spacing="1">ESP</text>
+    <rect x="52" y="160" width="96" height="10" rx="5" fill="#22C3EE"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" fill="#0B1220">
+    <text x="330" y="155" font-size="64" font-weight="800">
+      <tspan fill="#22C3EE">E</tspan>asy <tspan fill="#22C3EE">S</tspan>ale <tspan fill="#64748B">&amp;</tspan> <tspan fill="#22C3EE">P</tspan>rojecting
+    </text>
+    <text x="330" y="215" font-size="24" font-weight="600" fill="#475569" letter-spacing="2.6">ORDER • PRICING • PROJECTS</text>
+    <path d="M330 242H1050" stroke="#22C3EE" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

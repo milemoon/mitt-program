@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360">
+  <rect width="1400" height="360" fill="#FFFFFF"/>
+  <g transform="translate(90,80)">
+    <rect x="0" y="0" width="200" height="200" rx="32" fill="#0B1220"/>
+    <g fill="#FFFFFF">
+      <rect x="55" y="70" width="28" height="100" rx="8"/>
+      <rect x="55" y="70" width="92" height="24" rx="8"/>
+      <rect x="55" y="108" width="80" height="24" rx="8"/>
+      <rect x="55" y="146" width="92" height="24" rx="8"/>
+    </g>
+    <rect x="152" y="70" width="26" height="100" rx="8" fill="#22C3EE"/>
+    <circle cx="165" cy="48" r="10" fill="#22C3EE"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" fill="#0B1220">
+    <text x="330" y="170" font-size="74" font-weight="800" letter-spacing="0.2">EI Solutions</text>
+    <text x="330" y="232" font-size="26" font-weight="600" fill="#475569" letter-spacing="2.6">&amp; CONSULTING</text>
+  </g>
+  <path d="M330 255H980" stroke="#22C3EE" stroke-width="7" stroke-linecap="round"/>
+</svg>
