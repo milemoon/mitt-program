@@ -1,0 +1,529 @@
+# -*- coding: utf-8 -*-
+"""
+controllers/stamplar_controller.py (patched v5)
+- Lagrar koppling mellan stämpel-token och vald artikel i SQLite (UPSERT)
+- Exponerar `load_saved_links()` för att dialogen ska kunna förvälja tidigare val
+- Bibehåller tidigare funktionalitet för att öppna dialog, förhandsvisa, m.m.
+"""
+from __future__ import annotations
+import os, re, sqlite3, datetime
+from dataclasses import dataclass
+from typing import List, Optional, Tuple, Literal, Dict
+from tkinter import filedialog, messagebox
+try:
+    from pypdf import PdfReader  # type: ignore
+except Exception:
+    try:
+        from PyPDF2 import PdfReader  # type: ignore
+    except Exception:
+        PdfReader = None  # type: ignore
+
+StampType = Literal["text", "circle", "rect", "line", "unknown"]
+
+@dataclass
+class StampObject:
+    type: StampType
+    page: int
+    content: Optional[str] = None
+    bbox: Optional[Tuple[float, float, float, float]] = None
+    meta: Optional[dict] = None
+    def display_tuple(self) -> Tuple[str, str, str, str]:
+        t = self.type.capitalize()
+        c = self.content or "-"
+        p = str(self.page + 1)
+        if self.bbox:
+            x0, y0, x1, y1 = self.bbox
+            pos = "({:.1f}, {:.1f}, {:.1f}, {:.1f})".format(x0, y0, x1, y1)
+        else:
+            pos = "-"
+        return (t, c, p, pos)
+
+__all__ = [
+    "open_import_dialog",
+    "load_pdf",
+    "extract_stamps",
+    "StampObject",
+    "get_stamp_preview",
+    "load_saved_links",
+]
+
+# ========================= Persistens (SQLite) =========================
+
+_SQL_CREATE = (
+    "CREATE TABLE IF NOT EXISTS stamp_links (\n"
+    "  id INTEGER PRIMARY KEY AUTOINCREMENT,\n"
+    "  project_id INTEGER,\n"
+    "  pdf_path   TEXT,\n"
+    "  group_label TEXT,\n"
+    "  token TEXT,\n"
+    "  article_nr TEXT NOT NULL,\n"
+    "  article_name TEXT,\n"
+    "  updated_at TEXT DEFAULT CURRENT_TIMESTAMP,\n"
+    "  UNIQUE(project_id, pdf_path, group_label, token) ON CONFLICT REPLACE\n"
+    ")"
+)
+
+def _db_path(app) -> str:
+    try:
+        p = getattr(app, 'db_path', None)
+        if p:
+            return p
+    except Exception:
+        pass
+    return os.path.join(os.getcwd(), 'data', 'tplista.db')
+
+def _ensure_table(con: sqlite3.Connection) -> None:
+    con.execute(_SQL_CREATE)
+
+def _save_links(app, *, pdf_path: str, group_label: str, tokens: List[str], sel_map: Dict[int, dict]) -> int:
+    """Sparar (token -> artikel) för vald grupp. Returnerar antal upserts."""
+    dbp = _db_path(app)
+    os.makedirs(os.path.dirname(dbp), exist_ok=True)
+    prj = None
+    try:
+        prj = int(getattr(app, 'current_project_id', None)) if getattr(app, 'current_project_id', None) is not None else None
+    except Exception:
+        prj = None
+    now = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ')
+    n = 0
+    with sqlite3.connect(dbp) as con:
+        con.execute('PRAGMA journal_mode=WAL;')
+        _ensure_table(con)
+        for idx, item in (sel_map or {}).items():
+            try:
+                if item is None:
+                    continue
+                token = tokens[idx] if 0 <= idx < len(tokens) else str(idx)
+                nr = (item.get('nr') or '').strip()
+                nm = (item.get('namn') or '').strip()
+                if not nr:
+                    continue
+                con.execute(
+                    "INSERT INTO stamp_links(project_id,pdf_path,group_label,token,article_nr,article_name,updated_at)\n"
+                    "VALUES(?,?,?,?,?,?,?)\n",
+                    (prj, pdf_path, group_label, token, nr, nm, now)
+                )
+                n += 1
+            except Exception:
+                continue
+        con.commit()
+    return n
+
+def load_saved_links(app, *, group_label: Optional[str] = None, pdf_path: Optional[str] = None, tokens: Optional[List[str]] = None) -> Dict[str, str]:
+    """Hämtar tidigare sparade länkar.
+    Returnerar dict: token -> article_nr. Om tokens anges filtreras till dessa.
+    """
+    dbp = _db_path(app)
+    if not os.path.isfile(dbp):
+        return {}
+    prj = None
+    try:
+        prj = int(getattr(app, 'current_project_id', None)) if getattr(app, 'current_project_id', None) is not None else None
+    except Exception:
+        prj = None
+    where = []
+    params = []
+    if prj is not None:
+        where.append("project_id=?"); params.append(prj)
+    if pdf_path:
+        where.append("pdf_path=?"); params.append(pdf_path)
+    if group_label:
+        where.append("group_label=?"); params.append(group_label)
+    sql = "SELECT token, article_nr FROM stamp_links"
+    if where:
+        sql += " WHERE " + " AND ".join(where)
+    rows = []
+    try:
+        with sqlite3.connect(dbp) as con:
+            con.row_factory = sqlite3.Row
+            cur = con.execute(sql, tuple(params))
+            rows = cur.fetchall()
+    except Exception:
+        return {}
+    out = {str(r["token"]): str(r["article_nr"]) for r in rows}
+    if tokens:
+        tset = {t.strip() for t in tokens}
+        out = {k: v for k, v in out.items() if k in tset}
+    return out
+
+# ========================= UI och övrigt =========================
+
+def open_import_dialog(app) -> None:
+    try:
+        from ..views.stamp_import_dialog import StampImportDialog  # type: ignore
+        _log_info(app, "Öppnar stämpel-importdialog…")
+        dlg = StampImportDialog(app, on_import=_on_dialog_import)
+        try:
+            # initial backfill + liten fördröjning; rader skapas efter TreeviewSelect
+            n0 = _fill_article_combos_in_dialog(app, dlg)
+            dlg.after(200, lambda: _fill_article_combos_in_dialog(app, dlg))
+            try:
+                dlg.tree.bind("<<TreeviewSelect>>", lambda e: dlg.after(0, lambda: _fill_article_combos_in_dialog(app, dlg)), add="+")
+            except Exception:
+                dlg.tree.bind("<<TreeviewSelect>>", lambda e: (getattr(dlg, '_on_group_selected', lambda *_: None)(e), dlg.after(0, lambda: _fill_article_combos_in_dialog(app, dlg))))
+            _log_info(app, f"Fyllde artikelrullistor initialt: {n0} comboboxar")
+        except Exception:
+            pass
+        dlg.wait_window()
+        return
+    except Exception as ui_err:
+        _log_warn(app, f"Kunde inte öppna importdialog (fallback används): {ui_err}")
+    pdf_path = filedialog.askopenfilename(
+        title="Välj PDF med stämplar",
+        filetypes=[("PDF-filer", "*.pdf"), ("Alla filer", "*.*")],
+        initialdir=_initial_dir(app),
+    )
+    if not pdf_path:
+        _log_info(app, "Import avbröts (ingen fil vald).")
+        return
+    try:
+        reader = load_pdf(pdf_path)
+        stamps = extract_stamps(reader)
+        _show_summary(app, pdf_path, stamps)
+    except Exception as e:
+        _log_error(app, f"Misslyckades läsa/analysera PDF: {e}")
+        messagebox.showerror("Importera stämplar", f"Misslyckades importera: {e}")
+
+# Callback från dialogen – nu med persistens
+
+def _on_dialog_import(app, pdf_path: str, selected_map: Optional[Dict[int, dict]] = None, group: Optional[dict] = None, tokens: Optional[List[str]] = None) -> None:
+    try:
+        # Förhandsvisning kvar för feedback
+        try:
+            reader = load_pdf(pdf_path)
+            stamps = extract_stamps(reader)
+            _show_summary(app, pdf_path, stamps)
+        except Exception:
+            pass
+        # Plocka ut gruppens label/tokens om de inte kom som argument
+        group_label = None
+        if group and isinstance(group, dict):
+            group_label = group.get('label') or group.get('name')
+            if tokens is None:
+                tokens = group.get('tokens')
+        if tokens is None:
+            tokens = []
+        if group_label is None:
+            # Fallback: konstruera label från tokens
+            group_label = ' + '.join([str(t) for t in (tokens or [])]) or '(okänd grupp)'
+        # Spara länkar
+        try:
+            n = _save_links(app, pdf_path=pdf_path, group_label=group_label, tokens=list(tokens or []), sel_map=selected_map or {})
+            _log_success(app, f"Sparade {n} val (token → artikel) för grupp '{group_label}'.")
+        except Exception as e:
+            _log_warn(app, f"Kunde inte spara val: {e}")
+    except Exception as e:
+        _log_error(app, f"Import via dialog misslyckades: {e}")
+        messagebox.showerror("Importera stämplar", f"Misslyckades importera: {e}")
+
+# ======= (Övriga delar: regex-utvinning, preview mm – oförändrade) =======
+
+def load_pdf(path: str):
+    if PdfReader is None:
+        raise RuntimeError("PDF-läsare saknas. Installera med: py -m pip install pypdf")
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Hittar inte filen: {path}")
+    reader = PdfReader(path)
+    try:
+        page_count = len(getattr(reader, 'pages', []))
+    except Exception:
+        page_count = 0
+    _log_success(None, f"PDF laddad ({page_count} sidor).")
+    return reader
+
+def extract_stamps(reader) -> List[StampObject]:
+    stamps: List[StampObject] = []
+    for page_idx, page in enumerate(getattr(reader, "pages", [])):
+        try:
+            text = page.extract_text() or ""
+        except Exception:
+            text = ""
+        text_hits = _find_text_stamps(text)
+        for hit in text_hits:
+            stamps.append(StampObject(type="text", page=page_idx, content=hit, bbox=None, meta={"src": "text"}))
+    stamps.extend(_extract_annotation_stamps(reader))
+    return stamps
+
+def _find_text_stamps(text: str) -> List[str]:
+    hits: List[str] = []
+    pat_a = re.compile(r"\b([A-ZÅÄÖ]{1,6}-\d{1,4})\b", re.IGNORECASE)
+    pat_b = re.compile(r"\b([A-ZÅÄÖ0-9]{3,12})\b", re.IGNORECASE)
+    pat_c = re.compile(r"\b(\d{1,3}(mm|cm|m|V|v))\b")
+    for pat in (pat_a, pat_b, pat_c):
+        for m in pat.finditer(text):
+            token = (m.group(1) if m.groups() else m.group(0)).strip()
+            if token and not _looks_like_common_word(token):
+                hits.append(token)
+    seen = set()
+    uniq: List[str] = []
+    for t in hits:
+        k = t.lower()
+        if k not in seen:
+            uniq.append(t)
+            seen.add(k)
+    return uniq
+
+def _extract_annotation_stamps(reader) -> List[StampObject]:
+    out: List[StampObject] = []
+    pages = getattr(reader, "pages", [])
+    for page_idx, page in enumerate(pages):
+        try:
+            annots = page.get("/Annots", None)
+        except Exception:
+            annots = None
+        if not annots:
+            continue
+        for a in annots:
+            try:
+                annot = a.get_object()
+            except Exception:
+                annot = a
+            if not annot:
+                continue
+            try:
+                contents = annot.get("/Contents") or annot.get("/RC")
+                if isinstance(contents, bytes):
+                    raw = contents.decode("utf-8", errors="ignore")
+                else:
+                    raw = str(contents) if contents is not None else ""
+            except Exception:
+                raw = ""
+            if not raw:
+                continue
+            raw_norm = " ".join(raw.replace("\n", " ").split())
+            name = ""
+            tokens_part = raw_norm
+            if ";" in raw_norm:
+                parts = raw_norm.split(";", 1)
+                name = parts[0].strip()
+                tokens_part = parts[1].strip()
+            tokens: List[str] = []
+            for part in tokens_part.split("+"):
+                t = part.strip()
+                t = re.sub(r"[^A-Za-zÅÄÖåäö0-9-]", "", t)
+                if t:
+                    tokens.append(t.upper())
+            label = " + ".join(tokens) if tokens else (name or raw_norm)
+            content = f"{name}; {label}" if name else label
+            bbox = None
+            try:
+                rect = annot.get("/Rect")
+                if rect and len(rect) >= 4:
+                    x0, y0, x1, y1 = [float(r) for r in rect[:4]]
+                    bbox = (x0, y0, x1, y1)
+            except Exception:
+                bbox = None
+            out.append(
+                StampObject(
+                    type="text",
+                    page=page_idx,
+                    content=content,
+                    bbox=bbox,
+                    meta={"src": "comment", "raw": raw, "name": name, "tokens": tokens},
+                )
+            )
+    return out
+
+def _img_and_scales(pdf_path: str, page_index: int):
+    pdf_w_pt = pdf_h_pt = None
+    try:
+        if PdfReader is not None:
+            _r = PdfReader(pdf_path)
+            _p = _r.pages[page_index]
+            pdf_w_pt = float(getattr(_p.mediabox, 'width', _p.mediabox[2] - _p.mediabox[0]))
+            pdf_h_pt = float(getattr(_p.mediabox, 'height', _p.mediabox[3] - _p.mediabox[1]))
+    except Exception:
+        pass
+    img = None
+    try:
+        from pdf2image import convert_from_path
+        from PIL import Image  # noqa: F401
+        pages = convert_from_path(pdf_path, dpi=150)
+        img = pages[page_index]
+    except Exception:
+        try:
+            import fitz  # PyMuPDF
+            from PIL import Image  # noqa: F401
+            doc = fitz.open(pdf_path)
+            page = doc.load_page(page_index)
+            zoom = 150.0/72.0
+            mat = fitz.Matrix(zoom, zoom)
+            pix = page.get_pixmap(matrix=mat, alpha=False)
+            mode = "RGBA" if pix.alpha else "RGB"
+            from PIL import Image
+            img = Image.frombytes(mode, [pix.width, pix.height], pix.samples)
+        except Exception:
+            return None
+    if img is None:
+        return None
+    if pdf_w_pt and pdf_h_pt and pdf_w_pt > 0 and pdf_h_pt > 0:
+        sx = img.width / pdf_w_pt
+        sy = img.height / pdf_h_pt
+        return img, sx, sy, pdf_h_pt
+    else:
+        sx = sy = 150.0/72.0
+        pdf_h_pt = img.height / sy
+        return img, sx, sy, pdf_h_pt
+
+def get_stamp_preview(pdf_path: str, page_index: int, bbox):
+    try:
+        tmp = _img_and_scales(pdf_path, page_index)
+        if not tmp:
+            return None
+        img, sx, sy, pdf_h_pt = tmp
+        if not bbox:
+            return None
+        x0, y0, x1, y1 = bbox
+        x0p = int(x0 * sx)
+        x1p = int(x1 * sx)
+        y0p = int(y0 * sy)
+        y1p = int(y1 * sy)
+        top = img.height - y1p
+        bottom = img.height - y0p
+        crop_box = (max(0, x0p), max(0, top), min(img.width, x1p), min(img.height, bottom))
+        if crop_box[2] <= crop_box[0] or crop_box[3] <= crop_box[1]:
+            return None
+        cropped = img.crop(crop_box)
+        try:
+            cropped.thumbnail((220, 220))
+        except Exception:
+            pass
+        return cropped
+    except Exception as e:
+        print('Preview-fel:', e)
+        return None
+
+# ===== fyll combobox-hjälpare (oförändrat från tidigare v4) =====
+
+def _initial_dir(app) -> str:
+    try:
+        sr = getattr(app, "storage_root", None)
+        if sr:
+            return sr
+    except Exception:
+        pass
+    return os.getcwd()
+
+def _log_info(app, msg: str) -> None:
+    try:
+        if app and hasattr(app, "log") and app.log:
+            app.log.info(msg)
+        else:
+            print(f"[INFO] {msg}")
+    except Exception:
+        print(f"[INFO] {msg}")
+
+def _log_success(app, msg: str) -> None:
+    try:
+        if app and hasattr(app, "log") and app.log:
+            app.log.success(msg)
+        else:
+            print(f"[OK] {msg}")
+    except Exception:
+        print(f"[OK] {msg}")
+
+def _log_warn(app, msg: str) -> None:
+    try:
+        if app and hasattr(app, "log") and app.log:
+            app.log.warn(msg)
+        else:
+            print(f"[WARN] {msg}")
+    except Exception:
+        print(f"[WARN] {msg}")
+
+def _log_error(app, msg: str) -> None:
+    try:
+        if app and hasattr(app, "log") and app.log:
+            app.log.error(msg)
+        else:
+            print(f"[ERROR] {msg}")
+    except Exception:
+        print(f"[ERROR] {msg}")
+
+# ------- Combobox backfill (samma som tidigare v4) -------
+
+def _article_names_from_app(app) -> List[str]:
+    names: List[str] = []
+    try:
+        prov = getattr(app, "all_articles_provider", None)
+        if callable(prov):
+            data = prov() or []
+            names.extend([(a.get("name") or a.get("code") or "").strip() for a in data])
+    except Exception:
+        pass
+    if not names:
+        try:
+            try:
+                from ..services.articles_provider import MiniArticleProvider  # type: ignore
+            except Exception:
+                from tplista_modern_full.services.articles_provider import MiniArticleProvider  # type: ignore
+            db_path = getattr(app, "db_path", "data/tplista.db")
+            default_price_list = getattr(app, "default_price_list", None)
+            provider = MiniArticleProvider(db_path=db_path, default_price_list=default_price_list)
+            data = provider.get_all()
+            names.extend([(a.get("name") or a.get("code") or "").strip() for a in (data or [])])
+        except Exception:
+            pass
+    uniq = []
+    seen = set()
+    for n in names:
+        n2 = n.strip()
+        if not n2:
+            continue
+        up = n2.upper()
+        if up in seen:
+            continue
+        uniq.append(n2)
+        seen.add(up)
+    uniq.sort(key=lambda s: s.lower())
+    return uniq
+
+def _looks_like_placeholder(s: str) -> bool:
+    s2 = s.strip().lower()
+    return (s2 == "" or s2 in {"-", "—", "välj", "valj", "select", "choose"})
+
+def _should_update_combo(w) -> bool:
+    try:
+        vals = w.cget("values")
+        seq = list(vals) if isinstance(vals, (list, tuple)) else list(vals) if vals else []
+    except Exception:
+        seq = []
+    if not seq:
+        return True
+    if len(seq) < 5:
+        return True
+    try:
+        if all(_looks_like_placeholder(str(x)) for x in seq):
+            return True
+    except Exception:
+        pass
+    return False
+
+def _fill_article_combos_in_dialog(app, dialog) -> int:
+    try:
+        from tkinter import ttk
+    except Exception:
+        return 0
+    names = _article_names_from_app(app)
+    updated = 0
+    def _iter_widgets(w):
+        try:
+            for c in w.winfo_children():
+                yield c
+                yield from _iter_widgets(c)
+        except Exception:
+            return
+    for w in _iter_widgets(dialog):
+        try:
+            if isinstance(w, ttk.Combobox) or str(w.winfo_class()).upper() == "TCOMBOBOX":
+                if _should_update_combo(w):
+                    if names:
+                        w.configure(values=tuple(names))
+                        try:
+                            w.set("")
+                        except Exception:
+                            pass
+                        updated += 1
+        except Exception:
+            pass
+    return updated

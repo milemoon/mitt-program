@@ -1,0 +1,214 @@
+2026-03-26 21:44:10 [OK] PDF laddad (1 sidor).
+2026-03-26 21:44:10 [INFO] extract_stamps_done {"count":4}
+2026-03-26 21:44:35 [OK] PDF laddad (1 sidor).
+2026-03-26 21:44:35 [INFO] extract_stamps_done {"count":4}
+2026-03-26 21:51:38.650 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-26 21:51:38.651 [OK] App init complete (TRACE active)
+2026-03-26 21:51:38.651 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-26 21:51:38.651 [TRACE] RET  config {"result":"None"}
+2026-03-26 21:51:38.652 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000024AC2AD9DD0>)","kwargs":"{}"}
+2026-03-26 21:51:38.653 [TRACE] RET  bind_all {"result":"2520116947200<lambda>"}
+2026-03-26 21:51:38.653 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:38.653 [TRACE] CALL deletecommand {"args":"('2520116123072_ensure_import_menu',)","kwargs":"{}"}
+2026-03-26 21:51:38.653 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-26 21:51:38.655 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-26 21:51:38.655 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-26 21:51:38.655 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-26 21:51:38.656 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-26 21:51:38.656 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-26 21:51:38.658 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-26 21:51:38.659 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-26 21:51:38.661 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-26 21:51:38.662 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-26 21:51:38.665 [TRACE] RET  log_info {"result":"None"}
+2026-03-26 21:51:38.699 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-26 21:51:38.702 [TRACE] RET  log_info {"result":"None"}
+2026-03-26 21:51:38.702 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:38.703 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:38.703 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-26 21:51:38.709 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-26 21:51:38.709 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-26 21:51:38.710 [TRACE] RET  log_info {"result":"None"}
+2026-03-26 21:51:38.710 [TRACE] CALL deletecommand {"args":"('2520116122880_startup_gate',)","kwargs":"{}"}
+2026-03-26 21:51:38.711 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-26 21:51:38.758 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 21:51:38.759 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 21:51:38.759 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 21:51:38.760 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 21:51:39.969 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:39.970 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:39.977 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:39.977 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-26 21:51:39.977 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:39.978 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-26 21:51:39.985 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-26 21:51:39.986 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-26 21:51:39.990 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 21:51:39.990 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 21:51:41.861 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:41.862 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-26 21:51:41.863 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:41.865 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-26 21:51:41.866 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:41.867 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-26 21:51:41.867 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-26 21:51:41.868 [TRACE] RET  log_success {"result":"None"}
+2026-03-26 21:51:41.869 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:41.869 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-26 21:51:41.870 [TRACE] CALL title {"args":"('TP-lista 2.0 – Nytt projekt',)","kwargs":"{}"}
+2026-03-26 21:51:41.870 [TRACE] RET  title {"result":""}
+2026-03-26 21:51:41.873 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:41.873 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-26 21:51:41.874 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:42.044 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:42.046 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-26 21:51:42.046 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-26 21:51:42.047 [TRACE] CALL log_success {"args":"('Öppnade projekt: Nytt projekt',)","kwargs":"{}"}
+2026-03-26 21:51:42.048 [TRACE] RET  log_success {"result":"None"}
+2026-03-26 21:51:44.987 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:44.992 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:44.992 [TRACE] RET  iconname {"result":""}
+2026-03-26 21:51:44.993 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:44.993 [TRACE] RET  title {"result":"TP-lista 2.0 – Nytt projekt"}
+2026-03-26 21:51:45.060 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:45.060 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-26 21:51:45.061 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:45.061 [TRACE] RET  winfo_height {"result":"800"}
+2026-03-26 21:51:45.061 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:45.061 [TRACE] RET  winfo_rootx {"result":"216"}
+2026-03-26 21:51:45.061 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:45.062 [TRACE] RET  winfo_rooty {"result":"259"}
+2026-03-26 21:51:45.062 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:45.072 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:51:45.076 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 21:51:45.076 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 21:51:45.296 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:45.300 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:51:49.097 [OK] PDF laddad (1 sidor).
+2026-03-26 21:51:49.098 [INFO] extract_stamps_done {"count":4}
+2026-03-26 21:51:49.213 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:49.215 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:51:50.035 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:51:50.039 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:51:59.736 [OK] PDF laddad (1 sidor).
+2026-03-26 21:51:59.736 [INFO] extract_stamps_done {"count":4}
+2026-03-26 21:52:02.208 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-26 21:52:04.549 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.551 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.552 [TRACE] RET  iconname {"result":""}
+2026-03-26 21:52:04.552 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.552 [TRACE] RET  title {"result":"TP-lista 2.0 – Nytt projekt"}
+2026-03-26 21:52:04.569 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.569 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-26 21:52:04.569 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.569 [TRACE] RET  winfo_height {"result":"800"}
+2026-03-26 21:52:04.570 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.570 [TRACE] RET  winfo_rootx {"result":"216"}
+2026-03-26 21:52:04.570 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.570 [TRACE] RET  winfo_rooty {"result":"259"}
+2026-03-26 21:52:04.570 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.572 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:04.575 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 21:52:04.575 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 21:52:04.795 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:04.799 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:12.615 [OK] PDF laddad (1 sidor).
+2026-03-26 21:52:12.616 [INFO] extract_stamps_done {"count":4}
+2026-03-26 21:52:12.678 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:12.680 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:13.810 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:13.812 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:15.409 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:15.414 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:16.265 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:16.267 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:17.411 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 21:52:17.416 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 21:52:18.730 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-26 21:52:21.108 [TRACE] RET  mainloop {"result":"None"}
+2026-03-26 22:01:39.092 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-26 22:01:39.092 [OK] App init complete (TRACE active)
+2026-03-26 22:01:39.093 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-26 22:01:39.093 [TRACE] RET  config {"result":"None"}
+2026-03-26 22:01:39.094 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000018C3CBBE140>)","kwargs":"{}"}
+2026-03-26 22:01:39.094 [TRACE] RET  bind_all {"result":"1701823569664<lambda>"}
+2026-03-26 22:01:39.094 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:39.094 [TRACE] CALL deletecommand {"args":"('1701825350272_ensure_import_menu',)","kwargs":"{}"}
+2026-03-26 22:01:39.095 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-26 22:01:39.135 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-26 22:01:39.136 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-26 22:01:39.136 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-26 22:01:39.137 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-26 22:01:39.137 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-26 22:01:39.140 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-26 22:01:39.143 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-26 22:01:39.145 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-26 22:01:39.146 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-26 22:01:39.147 [TRACE] RET  log_info {"result":"None"}
+2026-03-26 22:01:39.185 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-26 22:01:39.186 [TRACE] RET  log_info {"result":"None"}
+2026-03-26 22:01:39.187 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:39.187 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:39.187 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-26 22:01:39.193 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-26 22:01:39.194 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-26 22:01:39.194 [TRACE] RET  log_info {"result":"None"}
+2026-03-26 22:01:39.195 [TRACE] CALL deletecommand {"args":"('1701825350528_startup_gate',)","kwargs":"{}"}
+2026-03-26 22:01:39.195 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-26 22:01:39.199 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 22:01:39.199 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 22:01:39.202 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 22:01:39.202 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 22:01:41.005 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:41.006 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:41.013 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:41.013 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-26 22:01:41.013 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:41.014 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-26 22:01:41.020 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-26 22:01:41.021 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-26 22:01:41.030 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 22:01:41.030 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 22:01:45.759 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.764 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.765 [TRACE] RET  iconname {"result":""}
+2026-03-26 22:01:45.765 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.765 [TRACE] RET  title {"result":"TP-lista 2.0"}
+2026-03-26 22:01:45.789 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.790 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-26 22:01:45.790 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.791 [TRACE] RET  winfo_height {"result":"800"}
+2026-03-26 22:01:45.791 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.791 [TRACE] RET  winfo_rootx {"result":"268"}
+2026-03-26 22:01:45.791 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.791 [TRACE] RET  winfo_rooty {"result":"311"}
+2026-03-26 22:01:45.792 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:45.793 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:01:45.803 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-26 22:01:45.803 [TRACE] RET  event_generate {"result":"None"}
+2026-03-26 22:01:46.023 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:46.027 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:01:51.138 [OK] PDF laddad (1 sidor).
+2026-03-26 22:01:51.139 [INFO] extract_stamps_done {"count":4}
+2026-03-26 22:01:51.260 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:51.261 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:01:52.020 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:01:52.022 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:07.861 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:07.864 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:09.174 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:09.177 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:10.687 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:10.690 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:11.109 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:11.111 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:12.008 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:12.012 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:14.926 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:14.930 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-26 22:02:25.527 [OK] PDF laddad (1 sidor).
+2026-03-26 22:02:25.528 [INFO] extract_stamps_done {"count":4}
+2026-03-26 22:02:27.976 [TRACE] CALL winfo_children {"args":"()","kwargs":"{}"}
+2026-03-26 22:02:27.977 [TRACE] RET  winfo_children {"result":"[<tkinter.Menu object .!menu>, <tkinter.ttk.Frame object .!frame>, <tkinter.ttk.Frame object .!frame2>, <tkinter.ttk.Frame object .!frame3>, <tplista_modern_full.views.stamp_import_dialog.StampImportD…"}
+2026-03-26 22:02:27.990 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-26 22:02:31.135 [TRACE] RET  mainloop {"result":"None"}

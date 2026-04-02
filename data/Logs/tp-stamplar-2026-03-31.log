@@ -1,0 +1,855 @@
+2026-03-31 00:01:11.538 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 00:01:11.539 [OK] App init complete (TRACE active)
+2026-03-31 00:01:11.539 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 00:01:11.539 [TRACE] RET  config {"result":"None"}
+2026-03-31 00:01:11.540 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000026876097530>)","kwargs":"{}"}
+2026-03-31 00:01:11.540 [TRACE] RET  bind_all {"result":"2647680208960<lambda>"}
+2026-03-31 00:01:11.541 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:11.541 [TRACE] CALL deletecommand {"args":"('2647679530304_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 00:01:11.542 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 00:01:11.586 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 00:01:11.587 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 00:01:11.587 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 00:01:11.588 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 00:01:11.588 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 00:01:11.590 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 00:01:11.593 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 00:01:11.595 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 00:01:11.597 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 00:01:11.599 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:01:11.641 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 00:01:11.642 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:01:11.643 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:11.643 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:11.643 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 00:01:11.650 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 00:01:11.651 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 00:01:11.652 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:01:11.653 [TRACE] CALL deletecommand {"args":"('2647679530496_startup_gate',)","kwargs":"{}"}
+2026-03-31 00:01:11.653 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 00:01:11.656 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:01:11.657 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:01:11.658 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:01:11.659 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:01:13.701 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:13.702 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:13.711 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:13.711 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 00:01:13.711 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:13.712 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 00:01:13.717 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-31 00:01:13.718 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-31 00:01:13.722 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:01:13.722 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:01:14.912 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:14.913 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:01:14.914 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:14.917 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 00:01:14.918 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:14.919 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:01:14.919 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 00:01:14.920 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 00:01:14.921 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:14.921 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 00:01:14.921 [TRACE] CALL title {"args":"('TP-lista 2.0 – Coopaa',)","kwargs":"{}"}
+2026-03-31 00:01:14.921 [TRACE] RET  title {"result":""}
+2026-03-31 00:01:14.927 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:14.927 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 00:01:14.928 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:01:15.096 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:01:15.097 [TRACE] CALL log_success {"args":"('Öppnade projekt: Coopaa',)","kwargs":"{}"}
+2026-03-31 00:01:15.098 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 00:02:04.759 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:04.760 [TRACE] RET  iconname {"result":""}
+2026-03-31 00:02:04.761 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:04.761 [TRACE] RET  title {"result":"TP-lista 2.0 – Coopaa"}
+2026-03-31 00:02:04.777 [TRACE] CALL wait_window {"args":"(<ttkbootstrap.window.Toplevel object .!toplevel>,)","kwargs":"{}"}
+2026-03-31 00:02:04.844 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:02:04.845 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:02:22.326 [TRACE] RET  wait_window {"result":"None"}
+2026-03-31 00:02:22.351 [TRACE] CALL reflect_agreement_from_customer {"args":"(1,)","kwargs":"{}"}
+2026-03-31 00:02:22.356 [TRACE] RET  reflect_agreement_from_customer {"result":"None"}
+2026-03-31 00:02:22.370 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.372 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:02:22.373 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.376 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 00:02:22.376 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.377 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:02:22.378 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 00:02:22.380 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 00:02:22.380 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.383 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 00:02:22.384 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.386 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:02:22.387 [TRACE] CALL title {"args":"('TP-lista 2.0 – Easy',)","kwargs":"{}"}
+2026-03-31 00:02:22.388 [TRACE] RET  title {"result":""}
+2026-03-31 00:02:22.388 [TRACE] CALL log_success {"args":"('Skapade nytt projekt: Easy (prislista: Standard, disciplin: Brandlarm)',)","kwargs":"{}"}
+2026-03-31 00:02:22.392 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 00:02:22.393 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.393 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 00:02:22.393 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:02:22.393 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 00:11:19.626 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 00:47:06.796 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 00:47:06.796 [OK] App init complete (TRACE active)
+2026-03-31 00:47:06.797 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 00:47:06.797 [TRACE] RET  config {"result":"None"}
+2026-03-31 00:47:06.798 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000014DE1507320>)","kwargs":"{}"}
+2026-03-31 00:47:06.799 [TRACE] RET  bind_all {"result":"1434004278464<lambda>"}
+2026-03-31 00:47:06.799 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:06.799 [TRACE] CALL deletecommand {"args":"('1434003599168_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 00:47:06.800 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 00:47:06.838 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 00:47:06.839 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 00:47:06.840 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 00:47:06.840 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 00:47:06.841 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 00:47:06.844 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 00:47:06.847 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 00:47:06.850 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 00:47:06.851 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 00:47:06.852 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:47:06.894 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 00:47:06.894 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:47:06.895 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:06.896 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:06.896 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 00:47:06.902 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 00:47:06.903 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 00:47:06.903 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:47:06.904 [TRACE] CALL deletecommand {"args":"('1434003599360_startup_gate',)","kwargs":"{}"}
+2026-03-31 00:47:06.904 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 00:47:06.908 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:47:06.909 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:47:06.912 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:47:06.912 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:47:09.293 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 00:47:27.886 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 00:47:27.887 [OK] App init complete (TRACE active)
+2026-03-31 00:47:27.888 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 00:47:27.888 [TRACE] RET  config {"result":"None"}
+2026-03-31 00:47:27.889 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x000001C8741D7320>)","kwargs":"{}"}
+2026-03-31 00:47:27.889 [TRACE] RET  bind_all {"result":"1960453195328<lambda>"}
+2026-03-31 00:47:27.889 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:27.890 [TRACE] CALL deletecommand {"args":"('1960452515776_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 00:47:27.890 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 00:47:27.921 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 00:47:27.922 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 00:47:27.922 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 00:47:27.923 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 00:47:27.923 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 00:47:27.926 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 00:47:27.929 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 00:47:27.931 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 00:47:27.933 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 00:47:27.934 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:47:27.972 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 00:47:27.973 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:47:27.974 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:27.974 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:27.975 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 00:47:27.979 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 00:47:27.980 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 00:47:27.981 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 00:47:27.981 [TRACE] CALL deletecommand {"args":"('1960452515968_startup_gate',)","kwargs":"{}"}
+2026-03-31 00:47:27.982 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 00:47:27.985 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:47:27.985 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:47:27.987 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:47:27.987 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:47:30.067 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:30.067 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:30.078 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:30.078 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 00:47:30.079 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:30.080 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 00:47:30.086 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-31 00:47:30.086 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-31 00:47:30.090 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 00:47:30.091 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 00:47:31.360 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:31.361 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:47:31.361 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:31.364 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 00:47:31.365 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:31.366 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:47:31.366 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 00:47:31.367 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 00:47:31.368 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:31.368 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 00:47:31.368 [TRACE] CALL title {"args":"('TP-lista 2.0 – Coopaa',)","kwargs":"{}"}
+2026-03-31 00:47:31.369 [TRACE] RET  title {"result":""}
+2026-03-31 00:47:31.375 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:31.375 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 00:47:31.375 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 00:47:31.550 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 00:47:31.550 [TRACE] CALL log_success {"args":"('Öppnade projekt: Coopaa',)","kwargs":"{}"}
+2026-03-31 00:47:31.551 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 00:47:50.153 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 20:52:49.632 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 20:52:49.633 [OK] App init complete (TRACE active)
+2026-03-31 20:52:49.633 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 20:52:49.634 [TRACE] RET  config {"result":"None"}
+2026-03-31 20:52:49.635 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000012D76D27320>)","kwargs":"{}"}
+2026-03-31 20:52:49.635 [TRACE] RET  bind_all {"result":"1294778680960<lambda>"}
+2026-03-31 20:52:49.635 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 20:52:49.636 [TRACE] CALL deletecommand {"args":"('1294778001024_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 20:52:49.636 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 20:52:49.638 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 20:52:49.639 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 20:52:49.639 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 20:52:49.640 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 20:52:49.640 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 20:52:49.642 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 20:52:49.644 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 20:52:49.647 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 20:52:49.648 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 20:52:49.652 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 20:52:49.687 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 20:52:49.697 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 20:52:49.698 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 20:52:49.699 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 20:52:49.699 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 20:52:49.706 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 20:52:49.706 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 20:52:49.724 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 20:52:49.725 [TRACE] CALL deletecommand {"args":"('1294778001216_startup_gate',)","kwargs":"{}"}
+2026-03-31 20:52:49.725 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 20:52:49.792 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:52:49.793 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 20:52:49.794 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:52:49.794 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 20:53:42.978 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 20:55:19.888 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 20:55:19.889 [OK] App init complete (TRACE active)
+2026-03-31 20:55:19.889 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 20:55:19.889 [TRACE] RET  config {"result":"None"}
+2026-03-31 20:55:19.890 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000029A8F7407D0>)","kwargs":"{}"}
+2026-03-31 20:55:19.891 [TRACE] RET  bind_all {"result":"2862854954368<lambda>"}
+2026-03-31 20:55:19.891 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 20:55:19.892 [TRACE] CALL deletecommand {"args":"('2862854307904_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 20:55:19.893 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 20:55:19.907 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:55:19.908 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 20:55:20.026 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 20:55:20.027 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 20:55:20.028 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 20:55:20.028 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 20:55:20.029 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 20:55:20.031 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 20:55:20.033 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 20:55:20.036 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 20:55:20.037 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 20:55:20.039 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 20:55:20.077 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 20:55:20.078 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 20:55:20.079 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 20:55:20.080 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 20:55:20.081 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 20:55:20.084 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 20:55:20.084 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 20:55:20.085 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 20:55:20.086 [TRACE] CALL deletecommand {"args":"('2862854307968_startup_gate',)","kwargs":"{}"}
+2026-03-31 20:55:20.086 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 20:55:20.088 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:55:20.088 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 20:56:20.841 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:20.842 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:20.852 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:20.853 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 20:56:20.853 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:20.854 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 20:56:20.860 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-31 20:56:20.860 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-31 20:56:20.864 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:56:20.864 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 20:56:22.191 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:22.192 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 20:56:22.193 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:22.196 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 20:56:22.196 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:22.197 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 20:56:22.198 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 20:56:22.199 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 20:56:22.199 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:22.200 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 20:56:22.200 [TRACE] CALL title {"args":"('TP-lista 2.0 – Coopaa',)","kwargs":"{}"}
+2026-03-31 20:56:22.201 [TRACE] RET  title {"result":""}
+2026-03-31 20:56:22.207 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:22.207 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 20:56:22.207 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:22.375 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 20:56:22.376 [TRACE] CALL log_success {"args":"('Öppnade projekt: Coopaa',)","kwargs":"{}"}
+2026-03-31 20:56:22.377 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 20:56:24.046 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.052 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.052 [TRACE] RET  iconname {"result":""}
+2026-03-31 20:56:24.052 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.053 [TRACE] RET  title {"result":"TP-lista 2.0 – Coopaa"}
+2026-03-31 20:56:24.137 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.137 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-31 20:56:24.138 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.138 [TRACE] RET  winfo_height {"result":"780"}
+2026-03-31 20:56:24.138 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.139 [TRACE] RET  winfo_rootx {"result":"268"}
+2026-03-31 20:56:24.139 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.140 [TRACE] RET  winfo_rooty {"result":"311"}
+2026-03-31 20:56:24.140 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:56:24.141 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 20:56:24.191 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:24.202 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-31 20:56:26.610 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-31 20:56:30.457 [TRACE] CALL on_import_prickad_pdf {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:38.155 [OK] PDF laddad (3 sidor).
+2026-03-31 20:56:39.614 [INFO] extract_stamps_done {"count":1723}
+2026-03-31 20:56:56.514 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:56.515 [TRACE] RET  iconname {"result":""}
+2026-03-31 20:56:56.515 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 20:56:56.515 [TRACE] RET  title {"result":"TP-lista 2.0 – Coopaa"}
+2026-03-31 20:56:56.525 [TRACE] RET  on_import_prickad_pdf {"result":"None"}
+2026-03-31 20:56:56.601 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 20:56:56.601 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:31:50.191 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 23:33:56.342 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 23:33:56.343 [OK] App init complete (TRACE active)
+2026-03-31 23:33:56.343 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 23:33:56.344 [TRACE] RET  config {"result":"None"}
+2026-03-31 23:33:56.345 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000013E3BF30930>)","kwargs":"{}"}
+2026-03-31 23:33:56.345 [TRACE] RET  bind_all {"result":"1366805341952<lambda>"}
+2026-03-31 23:33:56.345 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:56.346 [TRACE] CALL deletecommand {"args":"('1366804711488_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 23:33:56.346 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:33:56.381 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:33:56.382 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:33:56.526 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 23:33:56.526 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 23:33:56.527 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 23:33:56.527 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 23:33:56.527 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 23:33:56.530 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 23:33:56.532 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 23:33:56.534 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 23:33:56.536 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 23:33:56.536 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:33:56.571 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 23:33:56.572 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:33:56.572 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:56.573 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:56.574 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:33:56.580 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 23:33:56.580 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 23:33:56.581 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:33:56.581 [TRACE] CALL deletecommand {"args":"('1366804711552_startup_gate',)","kwargs":"{}"}
+2026-03-31 23:33:56.582 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:33:56.584 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:33:56.584 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:33:58.398 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:58.400 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:58.408 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:58.409 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:33:58.409 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:58.410 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 23:33:58.416 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-31 23:33:58.416 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-31 23:33:58.421 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:33:58.422 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:33:59.647 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:59.648 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:33:59.649 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:59.653 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:33:59.653 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:59.655 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:33:59.655 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 23:33:59.656 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:33:59.656 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:59.657 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:33:59.657 [TRACE] CALL title {"args":"('TP-lista 2.0 – Coopaa',)","kwargs":"{}"}
+2026-03-31 23:33:59.657 [TRACE] RET  title {"result":""}
+2026-03-31 23:33:59.664 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:59.664 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:33:59.665 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:33:59.839 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:33:59.839 [TRACE] CALL log_success {"args":"('Öppnade projekt: Coopaa',)","kwargs":"{}"}
+2026-03-31 23:33:59.841 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:34:09.931 [TRACE] CALL on_import_prislista {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:11.413 [TRACE] RET  on_import_prislista {"result":"None"}
+2026-03-31 23:34:20.260 [TRACE] CALL log_success {"args":"('Prislista importerad till DB: data\\\\tplista.db',)","kwargs":"{}"}
+2026-03-31 23:34:20.263 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:34:20.277 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:20.278 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:34:20.279 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:20.284 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:34:20.284 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:20.286 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:34:20.286 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 23:34:20.287 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:34:56.621 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:56.623 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:34:58.303 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:58.307 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:34:59.775 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:34:59.778 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:00.218 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:00.221 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:00.403 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:00.408 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:00.563 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:00.567 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:00.707 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:00.710 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:00.835 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:00.838 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:01.000 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:01.002 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:01.169 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:01.173 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:01.345 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:01.350 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:01.515 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:01.519 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:02.425 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:02.429 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:02.757 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:02.761 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:03.239 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:03.243 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:03.558 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:03.561 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:04.257 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:04.261 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:08.830 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:08.834 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:17.489 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:17.492 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:19.929 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:19.933 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:21.405 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:21.409 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:30.315 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 23:35:33.491 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 23:35:33.491 [OK] App init complete (TRACE active)
+2026-03-31 23:35:33.492 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 23:35:33.493 [TRACE] RET  config {"result":"None"}
+2026-03-31 23:35:33.494 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x000001F58DB10930>)","kwargs":"{}"}
+2026-03-31 23:35:33.494 [TRACE] RET  bind_all {"result":"2154155763712<lambda>"}
+2026-03-31 23:35:33.495 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:33.496 [TRACE] CALL deletecommand {"args":"('2154155133312_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 23:35:33.496 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:35:33.514 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:35:33.515 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:35:33.651 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 23:35:33.652 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 23:35:33.652 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 23:35:33.652 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 23:35:33.653 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 23:35:33.656 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 23:35:33.660 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 23:35:33.662 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 23:35:33.664 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 23:35:33.664 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:35:33.700 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 23:35:33.700 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:35:33.702 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:33.702 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:33.704 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:35:33.709 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 23:35:33.709 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 23:35:33.710 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:35:33.710 [TRACE] CALL deletecommand {"args":"('2154155133376_startup_gate',)","kwargs":"{}"}
+2026-03-31 23:35:33.711 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:35:33.713 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:35:33.713 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:35:36.895 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:36.895 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:36.902 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:36.902 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:35:36.903 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:36.904 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 23:35:36.909 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-31 23:35:36.909 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-31 23:35:36.913 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:35:36.914 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:35:52.039 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.040 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:52.040 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.044 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:35:52.044 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.045 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:52.046 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 23:35:52.047 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:35:52.047 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.048 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:35:52.048 [TRACE] CALL title {"args":"('TP-lista 2.0 – Svambob',)","kwargs":"{}"}
+2026-03-31 23:35:52.049 [TRACE] RET  title {"result":""}
+2026-03-31 23:35:52.055 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.055 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:35:52.056 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.221 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:35:52.223 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:52.223 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:35:52.223 [TRACE] CALL log_success {"args":"('Öppnade projekt: Svambob',)","kwargs":"{}"}
+2026-03-31 23:35:52.225 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:36:02.499 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:02.499 [TRACE] RET  iconname {"result":""}
+2026-03-31 23:36:02.500 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:02.501 [TRACE] RET  title {"result":"TP-lista 2.0 – Svambob"}
+2026-03-31 23:36:02.514 [TRACE] CALL wait_window {"args":"(<ttkbootstrap.window.Toplevel object .!toplevel>,)","kwargs":"{}"}
+2026-03-31 23:36:02.573 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:36:02.574 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:36:31.288 [TRACE] RET  wait_window {"result":"None"}
+2026-03-31 23:36:31.316 [TRACE] CALL reflect_agreement_from_customer {"args":"(1,)","kwargs":"{}"}
+2026-03-31 23:36:31.322 [TRACE] RET  reflect_agreement_from_customer {"result":"None"}
+2026-03-31 23:36:31.334 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.335 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:31.335 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.340 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:36:31.341 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.342 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:31.342 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 23:36:31.345 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:36:31.346 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.350 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:36:31.351 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.352 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.353 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:31.353 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:31.354 [TRACE] CALL title {"args":"('TP-lista 2.0 – CH Lastbil',)","kwargs":"{}"}
+2026-03-31 23:36:31.354 [TRACE] RET  title {"result":""}
+2026-03-31 23:36:31.355 [TRACE] CALL log_success {"args":"('Skapade nytt projekt: CH Lastbil (prislista: Standard, disciplin: Brandlarm)',)","kwargs":"{}"}
+2026-03-31 23:36:31.359 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:36:31.360 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.360 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 23:36:31.361 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:31.361 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:36:39.205 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:39.208 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:39.208 [TRACE] CALL log_info {"args":"('Lade till artikel: FDO221/P',)","kwargs":"{}"}
+2026-03-31 23:36:39.212 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:36:44.698 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:44.702 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:45.664 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:45.667 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:45.669 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:45.669 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:46.655 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:46.658 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:50.954 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:50.958 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:50.960 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:50.961 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:53.988 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:53.992 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:36:56.620 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:36:56.624 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:03.781 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:03.783 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:03.784 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:03.785 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:06.463 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:06.466 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:11.813 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:11.814 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:11.815 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:11.816 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:22.968 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:22.972 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:22.975 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:22.975 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:25.273 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:25.277 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:25.279 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:25.279 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:27.419 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:27.424 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:27.426 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:27.427 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:29.705 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:29.709 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:29.712 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:29.713 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:37:50.895 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.900 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.900 [TRACE] RET  iconname {"result":""}
+2026-03-31 23:37:50.900 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.901 [TRACE] RET  title {"result":"TP-lista 2.0 – CH Lastbil"}
+2026-03-31 23:37:50.986 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.987 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-31 23:37:50.987 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.987 [TRACE] RET  winfo_height {"result":"845"}
+2026-03-31 23:37:50.987 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.988 [TRACE] RET  winfo_rootx {"result":"138"}
+2026-03-31 23:37:50.988 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:50.988 [TRACE] RET  winfo_rooty {"result":"181"}
+2026-03-31 23:37:50.989 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:37:50.989 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:37:51.040 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-31 23:37:51.054 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-31 23:38:02.052 [OK] PDF laddad (1 sidor).
+2026-03-31 23:38:05.371 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-31 23:38:09.136 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.145 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.146 [TRACE] RET  iconname {"result":""}
+2026-03-31 23:38:09.146 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.146 [TRACE] RET  title {"result":"TP-lista 2.0 – CH Lastbil"}
+2026-03-31 23:38:09.159 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.160 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-31 23:38:09.160 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.160 [TRACE] RET  winfo_height {"result":"845"}
+2026-03-31 23:38:09.161 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.161 [TRACE] RET  winfo_rootx {"result":"138"}
+2026-03-31 23:38:09.161 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.162 [TRACE] RET  winfo_rooty {"result":"181"}
+2026-03-31 23:38:09.162 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:38:09.162 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:38:09.222 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:09.228 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-31 23:38:19.471 [OK] PDF laddad (1 sidor).
+2026-03-31 23:38:19.472 [INFO] extract_stamps_done {"count":17}
+2026-03-31 23:38:19.986 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:19.996 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-31 23:38:25.334 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-31 23:38:32.387 [TRACE] CALL on_import_stamplar_pdf {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.392 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.393 [TRACE] RET  iconname {"result":""}
+2026-03-31 23:38:32.393 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.393 [TRACE] RET  title {"result":"TP-lista 2.0 – CH Lastbil"}
+2026-03-31 23:38:32.406 [TRACE] CALL winfo_width {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.407 [TRACE] RET  winfo_width {"result":"1280"}
+2026-03-31 23:38:32.407 [TRACE] CALL winfo_height {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.408 [TRACE] RET  winfo_height {"result":"845"}
+2026-03-31 23:38:32.408 [TRACE] CALL winfo_rootx {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.409 [TRACE] RET  winfo_rootx {"result":"138"}
+2026-03-31 23:38:32.409 [TRACE] CALL winfo_rooty {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.409 [TRACE] RET  winfo_rooty {"result":"181"}
+2026-03-31 23:38:32.410 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:38:32.410 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:38:32.468 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-31 23:38:32.473 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-31 23:39:12.155 [OK] PDF laddad (1 sidor).
+2026-03-31 23:39:12.156 [INFO] extract_stamps_done {"count":19}
+2026-03-31 23:39:12.546 [TRACE] CALL all_articles_provider {"args":"()","kwargs":"{}"}
+2026-03-31 23:39:12.556 [TRACE] RET  all_articles_provider {"result":"[{'id': 1, 'code': 'FDO221/P', 'name': 'Rökdetektor', 'unit': None, 'price_list': 'Standard', 'description': '', 'price': 0}, {'id': 2, 'code': 'FDOOT241-A9/PK', 'name': 'Rökdetektor kollektiv', 'unit…"}
+2026-03-31 23:40:52.254 [TRACE] RET  on_import_stamplar_pdf {"result":"None"}
+2026-03-31 23:43:15.778 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 23:43:30.643 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 23:43:30.643 [OK] App init complete (TRACE active)
+2026-03-31 23:43:30.644 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 23:43:30.644 [TRACE] RET  config {"result":"None"}
+2026-03-31 23:43:30.646 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000022660DB0930>)","kwargs":"{}"}
+2026-03-31 23:43:30.646 [TRACE] RET  bind_all {"result":"2363856938304<lambda>"}
+2026-03-31 23:43:30.647 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:30.648 [TRACE] CALL deletecommand {"args":"('2363856308992_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 23:43:30.649 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:43:30.667 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:43:30.667 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:43:30.835 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 23:43:30.835 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 23:43:30.836 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 23:43:30.836 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 23:43:30.837 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 23:43:30.840 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 23:43:30.843 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 23:43:30.846 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 23:43:30.848 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 23:43:30.848 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:43:30.881 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 23:43:30.882 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:43:30.883 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:30.883 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:30.884 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:43:30.889 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 23:43:30.890 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 23:43:30.890 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:43:30.891 [TRACE] CALL deletecommand {"args":"('2363856309056_startup_gate',)","kwargs":"{}"}
+2026-03-31 23:43:30.891 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:43:30.892 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:43:30.893 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:43:32.862 [TRACE] CALL cmd_open_project {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:32.862 [TRACE] CALL show_project_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:32.869 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:32.869 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:43:32.870 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:32.870 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 23:43:32.876 [TRACE] RET  show_project_list {"result":"None"}
+2026-03-31 23:43:32.876 [TRACE] RET  cmd_open_project {"result":"None"}
+2026-03-31 23:43:32.882 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:43:32.882 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:43:35.294 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:35.295 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:43:35.296 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:35.300 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:43:35.301 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:35.302 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:43:35.302 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 23:43:35.302 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:43:35.303 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:35.304 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:43:35.304 [TRACE] CALL title {"args":"('TP-lista 2.0 – CH Lastbil',)","kwargs":"{}"}
+2026-03-31 23:43:35.305 [TRACE] RET  title {"result":""}
+2026-03-31 23:43:35.308 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:35.309 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:43:35.309 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:35.474 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:43:35.474 [TRACE] CALL log_success {"args":"('Öppnade projekt: CH Lastbil',)","kwargs":"{}"}
+2026-03-31 23:43:35.476 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:43:55.376 [TRACE] CALL log_success {"args":"('Prislista importerad till DB: data\\\\tplista.db',)","kwargs":"{}"}
+2026-03-31 23:43:55.379 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:43:55.395 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:55.396 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:43:55.397 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:55.402 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:43:55.402 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:43:55.403 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:43:55.404 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard',)","kwargs":"{}"}
+2026-03-31 23:43:55.408 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:56:45.607 [TRACE] CALL on_billable_changed {"args":"(<VirtualEvent event x=0 y=0>,)","kwargs":"{}"}
+2026-03-31 23:56:45.608 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:45.610 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:45.611 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:45.612 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:45.612 [TRACE] RET  on_billable_changed {"result":"None"}
+2026-03-31 23:56:48.985 [TRACE] CALL on_billable_changed {"args":"(<VirtualEvent event x=0 y=0>,)","kwargs":"{}"}
+2026-03-31 23:56:48.986 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:48.987 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:48.988 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:48.989 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:48.990 [TRACE] RET  on_billable_changed {"result":"None"}
+2026-03-31 23:56:50.169 [TRACE] CALL on_billable_changed {"args":"(<VirtualEvent event x=0 y=0>,)","kwargs":"{}"}
+2026-03-31 23:56:50.170 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:50.172 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:50.172 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:50.174 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:50.175 [TRACE] RET  on_billable_changed {"result":"None"}
+2026-03-31 23:56:51.729 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:51.730 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:51.731 [TRACE] CALL log_info {"args":"('Lade till artikel: FDB241',)","kwargs":"{}"}
+2026-03-31 23:56:51.733 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:56:53.892 [TRACE] CALL on_billable_changed {"args":"(<VirtualEvent event x=0 y=0>,)","kwargs":"{}"}
+2026-03-31 23:56:53.894 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:53.897 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:53.897 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:53.898 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:53.899 [TRACE] RET  on_billable_changed {"result":"None"}
+2026-03-31 23:56:55.902 [TRACE] CALL on_billable_changed {"args":"(<VirtualEvent event x=0 y=0>,)","kwargs":"{}"}
+2026-03-31 23:56:55.904 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:55.907 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:55.908 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:56:55.910 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:56:55.910 [TRACE] RET  on_billable_changed {"result":"None"}
+2026-03-31 23:56:59.014 [TRACE] RET  mainloop {"result":"None"}
+2026-03-31 23:58:28.418 [OK] verbose_tracing_enabled {"level":"TRACE"}
+2026-03-31 23:58:28.419 [OK] App init complete (TRACE active)
+2026-03-31 23:58:28.420 [TRACE] CALL config {"args":"()","kwargs":"{'menu': <tkinter.Menu object .!menu>}"}
+2026-03-31 23:58:28.420 [TRACE] RET  config {"result":"None"}
+2026-03-31 23:58:28.421 [TRACE] CALL bind_all {"args":"('<Control-i>', <function attach_import_menu.<locals>.<lambda> at 0x0000028D51DB0E00>)","kwargs":"{}"}
+2026-03-31 23:58:28.422 [TRACE] RET  bind_all {"result":"2805986929856<lambda>"}
+2026-03-31 23:58:28.423 [TRACE] CALL mainloop {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:28.424 [TRACE] CALL deletecommand {"args":"('2805986299392_ensure_import_menu',)","kwargs":"{}"}
+2026-03-31 23:58:28.424 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:58:28.441 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:58:28.442 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:58:28.586 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)"}
+2026-03-31 23:58:28.586 [TRACE] SQL {"sql":"SELECT COUNT(1) FROM schema_version"}
+2026-03-31 23:58:28.587 [TRACE] SQL {"sql":"SELECT version FROM schema_version ORDER BY version DESC LIMIT 1"}
+2026-03-31 23:58:28.587 [TRACE] SQL {"sql":"SELECT id FROM price_list"}
+2026-03-31 23:58:28.587 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=1 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 23:58:28.588 [TRACE] SQL {"sql":"SELECT id, name, artnr FROM article WHERE price_list_id=2 AND is_billable=1 AND (artnr='' OR artnr='$')"}
+2026-03-31 23:58:28.590 [TRACE] SQL {"sql":"PRAGMA table_info(project)"}
+2026-03-31 23:58:28.592 [TRACE] SQL {"sql":"CREATE TABLE IF NOT EXISTS app_setting (key TEXT PRIMARY KEY, value TEXT)"}
+2026-03-31 23:58:28.595 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='active_price_list'"}
+2026-03-31 23:58:28.595 [TRACE] SQL {"sql":"SELECT 1 FROM price_list WHERE name='Standard @ 2026-03-31 235422' LIMIT 1"}
+2026-03-31 23:58:28.598 [TRACE] SQL {"sql":"SELECT value FROM app_setting WHERE key='storage_root'"}
+2026-03-31 23:58:28.600 [TRACE] CALL log_info {"args":"('Lagringsplats: D:\\\\TP-lista 2.0\\\\Storage',)","kwargs":"{}"}
+2026-03-31 23:58:28.601 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:58:28.634 [TRACE] CALL log_info {"args":"('Windows-identitet avläst utan överskrivning av användare: emils-minipc\\\\emil',)","kwargs":"{}"}
+2026-03-31 23:58:28.635 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:58:28.636 [TRACE] CALL show_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:28.636 [TRACE] CALL hide_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:28.637 [TRACE] RET  hide_work_area {"result":"None"}
+2026-03-31 23:58:28.640 [TRACE] RET  show_start_panel {"result":"None"}
+2026-03-31 23:58:28.641 [TRACE] CALL log_info {"args":"('Program startat.',)","kwargs":"{}"}
+2026-03-31 23:58:28.641 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:58:28.642 [TRACE] CALL deletecommand {"args":"('2805986299456_startup_gate',)","kwargs":"{}"}
+2026-03-31 23:58:28.642 [TRACE] RET  deletecommand {"result":"None"}
+2026-03-31 23:58:28.644 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:58:28.644 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:58:30.198 [TRACE] CALL cmd_new_project {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:30.199 [TRACE] CALL iconname {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:30.200 [TRACE] RET  iconname {"result":""}
+2026-03-31 23:58:30.201 [TRACE] CALL title {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:30.202 [TRACE] RET  title {"result":"TP-lista 2.0"}
+2026-03-31 23:58:30.217 [TRACE] CALL wait_window {"args":"(<ttkbootstrap.window.Toplevel object .!toplevel>,)","kwargs":"{}"}
+2026-03-31 23:58:30.228 [TRACE] CALL event_generate {"args":"('<<MapChild>>',)","kwargs":"{}"}
+2026-03-31 23:58:30.229 [TRACE] RET  event_generate {"result":"None"}
+2026-03-31 23:58:48.613 [TRACE] RET  wait_window {"result":"None"}
+2026-03-31 23:58:48.638 [TRACE] CALL reflect_agreement_from_customer {"args":"(1,)","kwargs":"{}"}
+2026-03-31 23:58:48.643 [TRACE] RET  reflect_agreement_from_customer {"result":"None"}
+2026-03-31 23:58:48.658 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.659 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:58:48.659 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.663 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:58:48.664 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.665 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:58:48.665 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard @ 2026-03-31 235422',)","kwargs":"{}"}
+2026-03-31 23:58:48.667 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:58:48.667 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.672 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:58:48.673 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.674 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:58:48.674 [TRACE] CALL title {"args":"('TP-lista 2.0 – TH Konsult',)","kwargs":"{}"}
+2026-03-31 23:58:48.675 [TRACE] RET  title {"result":""}
+2026-03-31 23:58:48.675 [TRACE] CALL log_success {"args":"('Skapade nytt projekt: TH Konsult (prislista: Standard @ 2026-03-31 235422, disciplin: Brandlarm)',)","kwargs":"{}"}
+2026-03-31 23:58:48.678 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:58:48.678 [TRACE] CALL hide_start_panel {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.679 [TRACE] RET  hide_start_panel {"result":"None"}
+2026-03-31 23:58:48.679 [TRACE] CALL show_work_area {"args":"()","kwargs":"{}"}
+2026-03-31 23:58:48.680 [TRACE] RET  show_work_area {"result":"None"}
+2026-03-31 23:58:48.680 [TRACE] RET  cmd_new_project {"result":"None"}
+2026-03-31 23:59:05.420 [TRACE] CALL log_success {"args":"('Prislista importerad som ny version: Standard @ 2026-03-31 235905',)","kwargs":"{}"}
+2026-03-31 23:59:05.424 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:59:05.437 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:05.438 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:05.439 [TRACE] CALL refresh_article_list {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:05.442 [TRACE] RET  refresh_article_list {"result":"None"}
+2026-03-31 23:59:05.443 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:05.444 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:05.444 [TRACE] CALL log_success {"args":"('Prislista laddad: Standard @ 2026-03-31 235905',)","kwargs":"{}"}
+2026-03-31 23:59:05.447 [TRACE] RET  log_success {"result":"None"}
+2026-03-31 23:59:25.707 [TRACE] CALL add_selected_article {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:25.715 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:25.878 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:25.878 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:25.882 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:25.883 [TRACE] RET  add_selected_article {"result":"None"}
+2026-03-31 23:59:30.121 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:30.126 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:32.091 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:32.094 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:36.128 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:36.129 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:36.130 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:36.131 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:36.264 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:36.266 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:36.267 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:36.270 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:36.410 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:36.412 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:36.412 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:36.414 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:36.549 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:36.551 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:36.551 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:36.555 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:42.348 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:42.350 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:42.350 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:42.353 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:51.099 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:51.100 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:51.100 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:51.104 [TRACE] RET  log_info {"result":"None"}
+2026-03-31 23:59:52.011 [TRACE] CALL refresh_tree {"args":"()","kwargs":"{}"}
+2026-03-31 23:59:52.013 [TRACE] RET  refresh_tree {"result":"None"}
+2026-03-31 23:59:52.013 [TRACE] CALL log_info {"args":"('Lade till artikel: FDM225-RP',)","kwargs":"{}"}
+2026-03-31 23:59:52.015 [TRACE] RET  log_info {"result":"None"}
